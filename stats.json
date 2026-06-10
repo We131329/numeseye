@@ -1,0 +1,22 @@
+{
+    "table": {
+        "dice_rolled_1": { "id": 10, "name": "Number of 1 rolled", "type": "int" },
+        "dice_rolled_2": { "id": 11, "name": "Number of 2 rolled", "type": "int" },
+        "dice_rolled_3": { "id": 12, "name": "Number of 3 rolled", "type": "int" },
+        "dice_rolled_4": { "id": 13, "name": "Number of 4 rolled", "type": "int" },
+        "dice_rolled_5": { "id": 14, "name": "Number of 5 rolled", "type": "int" },
+        "dice_rolled_6": { "id": 15, "name": "Number of 6 rolled", "type": "int" },
+        "total_dice_rolls": { "id": 16, "name": "Total dice rolls", "type": "int" }
+    },
+    "player": {
+        "board_count_1": { "id": 20, "name": "Count of 1 on board", "type": "int" },
+        "board_count_2": { "id": 21, "name": "Count of 2 on board", "type": "int" },
+        "board_count_3": { "id": 22, "name": "Count of 3 on board", "type": "int" },
+        "board_count_4": { "id": 23, "name": "Count of 4 on board", "type": "int" },
+        "board_count_5": { "id": 24, "name": "Count of 5 on board", "type": "int" },
+        "board_count_6": { "id": 25, "name": "Count of 6 on board", "type": "int" },
+        "total_rolls": { "id": 30, "name": "Total rolls", "type": "int" },
+        "successful_rolls": { "id": 31, "name": "Turns with marking", "type": "int" },
+        "failed_rolls": { "id": 32, "name": "Turns without marking", "type": "int" }
+    }
+}

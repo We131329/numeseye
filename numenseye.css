@@ -1,0 +1,216 @@
+/*
+ *------
+ * BGA framework: Gregory Isabelli & Emmanuel Colin & BoardGameArena
+ * NumensEye implementation : © Erickbond <perickpor@hotmail.com>
+ *
+ * This code has been produced on the BGA studio platform for use on http://boardgamearena.com.
+ * See http://en.boardgamearena.com/#!doc/Studio for more information.
+ * -----
+ *
+ * numenseye.css
+ *
+ * This is the file where you are describing the appearance of your game interface.
+ *
+ */
+
+#ne-board-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+#ne-board {
+    --ne-grid-padding-top: 18.5%;
+    --ne-grid-padding-bottom: 18.5%;
+    --ne-grid-padding-left: 15%;
+    --ne-grid-padding-right: 15%;
+    --ne-grid-gap: 0%;
+
+    position: relative;
+    width: 100%;
+    /* The image board.jpg will be set as background */
+    background-image: url('img/board.jpg');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    aspect-ratio: 5 / 7;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    padding: var(--ne-grid-padding-top) var(--ne-grid-padding-right) var(--ne-grid-padding-bottom) var(--ne-grid-padding-left);
+    gap: var(--ne-grid-gap);
+    box-sizing: border-box;
+}
+
+.ne-slot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2em;
+    font-family: 'Georgia', serif;
+    font-weight: bold;
+    color: #3d2412; /* Rich dark brown */
+    text-shadow: 1px 1px 1px rgba(255,255,255,0.4);
+    cursor: default;
+    user-select: none;
+    transition: background-color 0.2s;
+}
+
+/* Hover effect for clickable slots */
+.ne-slot.ne-slot-clickable:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+}
+
+/* Cursor for slots that don't belong to the player */
+.ne-slot.not-yours {
+    cursor: not-allowed;
+}
+
+.ne-slot.inactive {
+    cursor: default;
+    background-color: transparent;
+}
+
+.ne-slot.numen-eye {
+    /* border: 2px solid #ffd700; */
+    border-radius: 4px;
+}
+
+.ne-slot.crossed::after {
+    content: "X";
+    position: absolute;
+    color: rgba(180, 0, 0, 0.8);
+    font-size: 1.8em;
+    font-family: 'Arial', sans-serif;
+    transform: scale(2.2);
+    pointer-events: none;
+    font-weight: normal;
+}
+
+/* Number Selection Menu */
+#ne-number-menu {
+    position: absolute;
+    z-index: 100;
+    background: url('img/board.jpg'); /* Reuse texture */
+    background-size: 200% 200%;
+    background-position: center;
+    background-color: #f4e4bc;
+    border: 2px solid #8b4513;
+    border-radius: 8px;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.5);
+}
+
+.ne-menu-item {
+    width: 40px;
+    height: 40px;
+    background: #fff8dc;
+    border: 1px solid #8b4513;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2em;
+    cursor: pointer;
+}
+
+.ne-menu-item:hover {
+    background: #deb887;
+}
+
+/* Dice UI */
+#ne-dice-container {
+    text-align: center;
+    margin: 20px;
+}
+
+.ne-die {
+    display: inline-block;
+    width: 60px;
+    height: 60px;
+    background: white;
+    border: 2px solid black;
+    border-radius: 10px;
+    font-size: 2.5em;
+    line-height: 60px;
+    text-align: center;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+
+.ne-die.rolling {
+    animation: ne-roll 0.5s infinite;
+}
+
+.ne-hidden {
+    display: none;
+}
+
+/* Red dotted outline for selectable slots */
+.ne-slot.selectable {
+    outline: 2px dashed red;
+    outline-offset: -2px;
+    cursor: pointer;
+}
+
+/* Borders to simulate board area outline */
+.ne-slot.border-top { border-top: 3px dashed red !important; }
+.ne-slot.border-bottom { border-bottom: 3px dashed red !important; }
+.ne-slot.border-left { border-left: 3px dashed red !important; }
+.ne-slot.border-right { border-right: 3px dashed red !important; }
+
+@keyframes ne-roll {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(90deg) scale(1.1); }
+    50% { transform: rotate(180deg); }
+    75% { transform: rotate(270deg) scale(0.9); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .ne-slot {
+        font-size: 1.5em;
+    }
+    
+    .ne-slot.crossed::after {
+        font-size: 1.2em;
+        transform: scale(1.8);
+    }
+
+    .ne-die {
+        width: 50px;
+        height: 50px;
+        font-size: 2em;
+        line-height: 50px;
+    }
+
+    #ne-number-menu {
+        gap: 5px;
+        padding: 5px;
+    }
+
+    .ne-menu-item {
+        width: 35px;
+        height: 35px;
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 480px) {
+    .ne-slot {
+        font-size: 1.5em;
+    }
+
+    .ne-slot.crossed::after {
+        font-size: 1.5em;
+        transform: scale(1.5);
+    }
+    
+    #ne-board {
+        padding: 17% 14% 17% 14%; /* Slight adjustment for very small screens */
+    }
+}
